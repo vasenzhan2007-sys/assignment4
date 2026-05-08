@@ -132,11 +132,11 @@ Compared:
 
 ## Experimental Results
 
-| Graph Size | BFS Time | DFS Time |
-|------------|----------|----------|
-| 10 vertices | 940600 | 260100 |
-| 30 vertices | 506200 | 480200 |
-| 100 vertices | 2240300 | 1724800 |
+| Graph Size   | BFS Time | DFS Time |
+|--------------|----------|----------|
+| 10 vertices  | 940600   | 260100   |
+| 30 vertices  | 506200   | 480200   |
+| 100 vertices | 2240300  | 1724800  |
 
 ## Observations
 - Larger graphs increased traversal time
@@ -172,7 +172,7 @@ DFS may use more recursion depth and does not guarantee the shortest path.
 # Part 5. Screenshots
 
 ## Graph Structure
-![Graph](screens/task3.png)
+![Graph](screens/task3-1.png)
 
 ## BFS Traversal
 ![BFS 1](screens/task4-1.png)
