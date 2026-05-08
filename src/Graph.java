@@ -2,32 +2,30 @@ import java.util.*;
 
 public class Graph {
 
-    Map<Vertex, List<Vertex>> adjList = new HashMap<>();
+    private Map<Vertex, List<Vertex>> adjList = new HashMap<>();
 
+    // add vertex
     public void addVertex(Vertex v) {
         adjList.putIfAbsent(v, new ArrayList<>());
     }
 
+    // add edge (directed graph)
     public void addEdge(Vertex source, Vertex destination) {
         adjList.get(source).add(destination);
     }
 
-    // Print graph
+    // print graph
     public void printGraph() {
-
         for (Vertex v : adjList.keySet()) {
-
             System.out.print(v + " -> ");
-
-            for (Vertex neighbor : adjList.get(v)) {
-                System.out.print(neighbor + " ");
+            for (Vertex n : adjList.get(v)) {
+                System.out.print(n + " ");
             }
-
             System.out.println();
         }
     }
 
-    // BFS
+    // BFS (printing version)
     public void bfs(Vertex start) {
 
         Set<Vertex> visited = new HashSet<>();
@@ -39,50 +37,37 @@ public class Graph {
         while (!queue.isEmpty()) {
 
             Vertex current = queue.poll();
-
             System.out.print(current + " ");
 
-            for (Vertex neighbor : adjList.get(current)) {
-
-                if (!visited.contains(neighbor)) {
-
-                    visited.add(neighbor);
-                    queue.add(neighbor);
-
+            for (Vertex n : adjList.get(current)) {
+                if (!visited.contains(n)) {
+                    visited.add(n);
+                    queue.add(n);
                 }
             }
         }
-
-        System.out.println();
     }
 
-    // DFS
+    // DFS (printing version)
     public void dfs(Vertex start) {
 
         Set<Vertex> visited = new HashSet<>();
-
         dfsHelper(start, visited);
-
-        System.out.println();
     }
 
     private void dfsHelper(Vertex current, Set<Vertex> visited) {
 
         visited.add(current);
-
         System.out.print(current + " ");
 
-        for (Vertex neighbor : adjList.get(current)) {
-
-            if (!visited.contains(neighbor)) {
-
-                dfsHelper(neighbor, visited);
-
+        for (Vertex n : adjList.get(current)) {
+            if (!visited.contains(n)) {
+                dfsHelper(n, visited);
             }
         }
     }
 
-    // BFS without printing (for time measurement)
+    // BFS for timing (no print)
     public void bfsMeasure(Vertex start) {
 
         Set<Vertex> visited = new HashSet<>();
@@ -95,23 +80,18 @@ public class Graph {
 
             Vertex current = queue.poll();
 
-            for (Vertex neighbor : adjList.get(current)) {
-
-                if (!visited.contains(neighbor)) {
-
-                    visited.add(neighbor);
-                    queue.add(neighbor);
-
+            for (Vertex n : adjList.get(current)) {
+                if (!visited.contains(n)) {
+                    visited.add(n);
+                    queue.add(n);
                 }
             }
         }
     }
 
-    // DFS without printing (for time measurement)
+    // DFS for timing (no print)
     public void dfsMeasure(Vertex start) {
-
         Set<Vertex> visited = new HashSet<>();
-
         dfsMeasureHelper(start, visited);
     }
 
@@ -119,12 +99,9 @@ public class Graph {
 
         visited.add(current);
 
-        for (Vertex neighbor : adjList.get(current)) {
-
-            if (!visited.contains(neighbor)) {
-
-                dfsMeasureHelper(neighbor, visited);
-
+        for (Vertex n : adjList.get(current)) {
+            if (!visited.contains(n)) {
+                dfsMeasureHelper(n, visited);
             }
         }
     }

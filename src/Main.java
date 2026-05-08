@@ -2,44 +2,48 @@ public class Main {
 
     public static void main(String[] args) {
 
+        runGraph(10);
+        runGraph(30);
+        runGraph(100);
+    }
+
+    public static void runGraph(int size) {
+
         Graph g = new Graph();
+        Vertex[] v = new Vertex[size];
 
-        Vertex v1 = new Vertex(1);
-        Vertex v2 = new Vertex(2);
-        Vertex v3 = new Vertex(3);
-        Vertex v4 = new Vertex(4);
-        Vertex v5 = new Vertex(5);
+        // create vertices
+        for (int i = 0; i < size; i++) {
+            v[i] = new Vertex(i + 1);
+            g.addVertex(v[i]);
+        }
 
-        g.addVertex(v1);
-        g.addVertex(v2);
-        g.addVertex(v3);
-        g.addVertex(v4);
-        g.addVertex(v5);
+        // create edges (simple chain)
+        for (int i = 0; i < size - 1; i++) {
+            g.addEdge(v[i], v[i + 1]);
+        }
 
-        g.addEdge(v1, v2);
-        g.addEdge(v1, v3);
-        g.addEdge(v2, v4);
-        g.addEdge(v3, v5);
+        System.out.println("\nGRAPH SIZE: " + size);
 
-        System.out.println("Graph:");
-        g.printGraph();
+        // print only small graph
+        if (size == 10) {
+            System.out.println("\nGraph Structure:");
+            g.printGraph();
+        }
 
+        // BFS
         System.out.println("\nBFS:");
-        g.bfs(v1);
+        long bfsStart = System.nanoTime();
+        g.bfs(v[0]);
+        long bfsEnd = System.nanoTime();
 
-        System.out.println("\nDFS:");
-        g.dfs(v1);
+        // DFS
+        System.out.println("\n\nDFS:");
+        long dfsStart = System.nanoTime();
+        g.dfs(v[0]);
+        long dfsEnd = System.nanoTime();
 
-        Experiment exp = new Experiment();
-
-        System.out.println("\nBFS Time: " + exp.measureBFS(g, v1));
-        System.out.println("DFS Time: " + exp.measureDFS(g, v1));
-
-        /*System.out.println(v1);
-        System.out.println(v2);*/
-
-        /*Edge e = new Edge(v1, v2);
-        System.out.println(e.source);
-        System.out.println(e.destination);*/
+        System.out.println("\n\nBFS Time: " + (bfsEnd - bfsStart));
+        System.out.println("DFS Time: " + (dfsEnd - dfsStart));
     }
 }
