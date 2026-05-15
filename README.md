@@ -56,7 +56,7 @@ Features:
 Adjacency list was chosen because it is memory efficient for sparse graphs.
 
 **Screen:**  
-![Task 3](screens/task3-1.png)
+![Task 3](screens/task3-1.jpg)
 
 # Part 2. Graph Traversal Algorithms
 
@@ -145,7 +145,7 @@ Compared:
 - DFS recursion slightly affected performance
 
 **Screen:**  
-![Task 6 small](screens/small.png)
+![Task 6 small](screens/smalll.jpg)
 ![Task 6 medium](screens/medium.png)
 ![Task 6 large](screens/large.png)
 
@@ -172,7 +172,7 @@ DFS may use more recursion depth and does not guarantee the shortest path.
 # Part 5. Screenshots
 
 ## Graph Structure
-![Graph](screens/task3-1.png)
+![Graph](screens/task3-1.jpg)
 
 ## BFS Traversal
 ![BFS 1](screens/task4-1.png)
