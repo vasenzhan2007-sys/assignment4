@@ -2,7 +2,7 @@ import java.util.*;
 
 public class Graph {
 
-    private Map<Vertex, List<Vertex>> adjList = new HashMap<>();
+    private Map<Vertex, List<Vertex>> adjList = new LinkedHashMap<>();
 
     // add vertex
     public void addVertex(Vertex v) {
