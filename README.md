@@ -1,190 +1,212 @@
-# Assignment 4: Graph Traversal and Performance Analysis System
+# Assignment 4: Graph Traversal and Shortest Path Algorithms
 
 **Student:** Yerkezhan Vassenzhan  
 **Group:** IT-2504
 
-# Objective
+## Objective
 
-The purpose of this assignment was to implement graph traversal algorithms in Java using adjacency list representation, compare BFS and DFS traversal methods, and analyze their performance using execution time measurements.
+The purpose of this assignment was to implement graph data structures and graph traversal algorithms in Java. The project includes Breadth-First Search (BFS), Depth-First Search (DFS), performance analysis, and Dijkstra’s shortest path algorithm.
 
-# Part 1. Graph Structure Implementation
+# Part 1. Graph Structure
 
-## Task 1. Vertex Class
+## Task 1. Create Graph Using Adjacency List
 
 **Description:**  
-Created a `Vertex` class to represent graph vertices.
-
-Each vertex contains:
-- Vertex ID
+Created graph representation using adjacency list structure.
 
 Implemented:
-- Constructor
-- Getter
-- toString()
 
-**Screen:**  
-![Task 1](screens/task1-1.png)
-
-## Task 2. Edge Class
-
-**Description:**  
-Created an `Edge` class to represent graph edges.
-
-Each edge contains:
-- Source vertex
-- Destination vertex
-
-Implemented:
-- Constructor
-- Getters
-- toString()
-
-**Screen:**  
-![Task 2](screens/task2-1.png)
-
-## Task 3. Graph Class with Adjacency List
-
-**Description:**  
-Implemented graph structure using adjacency list representation.
-
-Features:
+- Vertex class
+- Edge class
+- Graph class
 - Add vertices
 - Add edges
-- Store neighbors
 - Print graph structure
 
-Adjacency list was chosen because it is memory efficient for sparse graphs.
+Graph stores relationships between connected vertices.
 
 **Screen:**  
-![Task 3](screens/task3-1.jpg)
+![Task 1](screens/taskk1.jpg)
 
 # Part 2. Graph Traversal Algorithms
 
-## Task 4. Breadth-First Search (BFS)
+## Task 2. Breadth First Search (BFS)
 
-**Description:**  
-Implemented BFS traversal algorithm using Queue.
+**Description:**
 
-BFS visits vertices level by level and explores nearest neighbors first.
+Implemented BFS traversal using:
 
-### Step-by-step:
-1. Start from the first vertex
-2. Add it to Queue
-3. Visit neighbors
-4. Continue until Queue becomes empty
+- Queue
+- LinkedList
+- HashSet for visited vertices
 
-### Use Cases:
-- Shortest path search
-- Network traversal
-- Social media connections
+BFS visits graph level by level.
 
-### Time Complexity:
+Time Complexity:
+
+```text
 O(V + E)
+```
 
-(V = vertices, E = edges)
+Where:
+
+- V = Vertices
+- E = Edges
 
 **Screen:**  
-![Task 4-1](screens/task4-1.png)
-![Task 4-2](screens/task4-2.png)
-![Task 4-3](screens/task4-3.png)
+![Task 2](screens/taskk2.jpg)
 
-## Task 5. Depth-First Search (DFS)
+## Task 3. Depth First Search (DFS)
 
-**Description:**  
-Implemented DFS traversal algorithm using recursion.
+**Description:**
 
-DFS goes deep into the graph before backtracking.
+Implemented DFS traversal using:
 
-### Step-by-step:
-1. Visit current vertex
-2. Move deeper to neighbor
-3. Continue recursively
-4. Backtrack when needed
+- Recursion
+- HashSet for visited vertices
 
-### Use Cases:
-- Path finding
-- Cycle detection
-- Recursive graph problems
+DFS explores vertices deeply before backtracking.
 
-### Time Complexity:
+Time Complexity:
+
+```text
 O(V + E)
+```
 
 **Screen:**  
-![Task 5](screens/task5-1.png)
-![Task 5](screens/task5-2.png)
-![Task 5](screens/task5-3.png)
+![Task 3](screens/taskk3.jpg)
 
-# Part 3. Performance Experiments
+# Part 3. Performance Analysis
 
-## Task 6. Execution Time Measurement
+## Task 4. Small Graph (10 vertices)
 
-**Description:**  
-Used `System.nanoTime()` to measure BFS and DFS execution time.
+**Description:**
 
-Tested graph sizes:
-- Small graph (10 vertices)
-- Medium graph (30 vertices)
-- Large graph (100 vertices)
+Generated graph with 10 vertices and measured:
 
-Compared:
 - BFS execution time
 - DFS execution time
 
-## Experimental Results
+**Screen:**  
+![Task 4](screens/smalll.jpg)
 
-| Graph Size   | BFS Time | DFS Time |
-|--------------|----------|----------|
-| 10 vertices  | 940600   | 260100   |
-| 30 vertices  | 506200   | 480200   |
-| 100 vertices | 2240300  | 1724800  |
+## Task 5. Medium Graph (30 vertices)
 
-## Observations
-- Larger graphs increased traversal time
-- BFS and DFS both showed complexity close to O(V + E)
-- Traversal order depended on graph structure
-- DFS recursion slightly affected performance
+**Description:**
+
+Generated graph with 30 vertices and measured:
+
+- BFS execution time
+- DFS execution time
 
 **Screen:**  
-![Task 6 small](screens/smalll.jpg)
-![Task 6 medium](screens/medium.png)
-![Task 6 large](screens/large.png)
+![Task 5](screens/medium.png)
+
+## Task 6. Large Graph (100 vertices)
+
+**Description:**
+
+Generated graph with 100 vertices and measured:
+
+- BFS execution time
+- DFS execution time
+
+**Screen:**  
+![Task 6](screens/large.png)
 
 # Part 4. Analysis Questions
 
 ## How does graph size affect BFS and DFS performance?
-As graph size increases, traversal time also increases because more vertices and edges must be visited.
 
-## Which traversal is faster in your experiments?
-DFS was slightly faster in some experiments, but both algorithms showed similar performance.
+As graph size increases, execution time also increases because more vertices and edges must be visited.
 
-## Do results match the expected complexity O(V + E)?
-Yes. Both BFS and DFS visited each vertex and edge once, which matches O(V + E).
+## Which traversal was faster in the experiments?
+
+DFS was slightly faster in some runs because recursion directly follows connected paths without managing a queue.
+
+## Do results match expected complexity O(V+E)?
+
+Yes. Both algorithms show behavior consistent with O(V+E).
 
 ## How does graph structure affect traversal order?
+
 Traversal order depends on how vertices are connected inside the graph.
 
+Different connections can produce different outputs.
+
 ## When is BFS preferred over DFS?
-BFS is preferred for shortest path problems and level-by-level traversal.
 
-## What are the limitations of DFS?
-DFS may use more recursion depth and does not guarantee the shortest path.
+BFS is preferred:
 
-# Part 5. Screenshots
+- Finding the shortest paths
+- Searching nearest nodes
+- Level-order traversal
 
-## Graph Structure
-![Graph](screens/task3-1.jpg)
+## What are limitations of DFS?
 
-## BFS Traversal
-![BFS 1](screens/task4-1.png)
-![BFS 2](screens/task4-2.png)
-![BFS 3](screens/task4-3.png)
+DFS:
 
-## DFS Traversal
-![DFS 1](screens/task5-1.png)
-![DFS 2](screens/task5-2.png)
-![DFS 3](screens/task5-3.png)
+- Does not guarantee the shortest path
+- May use deep recursion
+- Can consume more memory for large recursion depth
 
-## Performance Results
-![Performance 1](screens/task6-1.png)
-![Performance 2](screens/task6-2.png)
-![Performance 3](screens/task6-3.png)
+# Part 5. Bonus Task — Dijkstra Algorithm
+
+## Task 7. Shortest Path Using Dijkstra
+
+**Description:**
+
+Extended graph implementation to support weighted edges.
+
+Added:
+
+- Weight field in Edge class
+- Weighted graph representation
+- Dijkstra algorithm implementation
+
+Algorithm process:
+
+1. Start from selected vertex
+2. Set starting distance = 0
+3. Set all other distances = infinity
+4. Find minimum distance vertex
+5. Update distances
+6. Repeat until all vertices are processed
+
+Time Complexity:
+
+```text
+O(V²)
+```
+
+**Screen:**  
+![Task 7](screens/task7.jpg)
+
+## Example Output
+
+```text
+Shortest distances:
+
+0 -> 0 = 0
+0 -> 1 = 3
+0 -> 2 = 2
+0 -> 3 = 8
+0 -> 4 = 10
+```
+
+# Screenshots
+
+### Graph Structure
+![Graph](screens/taskk1.jpg)
+
+### BFS Traversal
+![BFS](screens/taskk2.jpg)
+
+### DFS Traversal
+![DFS](screens/taskk3.jpg)
+
+### Performance Results
+![Performance](screens/large.png)
+
+### Dijkstra Output
+![Dijkstra](screens/task7.jpg)
